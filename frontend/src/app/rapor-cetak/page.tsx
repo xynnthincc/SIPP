@@ -54,7 +54,7 @@ function RaporDokumen({ data, tanggalManual, tempatManual }: { data: RaporCetak;
             <div className="lembar">
               <div className="kop-judul">
                 <div className="arab-besar">التقرير نتائج الدراسية</div>
-                <div className="indo-kecil">المدرسة الوسطى معهد الإسلامية دار السرور</div>
+                <div className="indo-kecil">المدرسة الوسطى معهد الاسلامية دارالسرور</div>
                 <div className="judul-utama">{isSementara ? "LAPORAN SEMENTARA" : "LAPORAN"}</div>
                 <div className="sub-utama">HASIL BELAJAR PESERTA DIDIK</div>
                 <div className="sub-utama">SEKOLAH MENENGAH PERTAMA PLUS</div>
@@ -117,12 +117,12 @@ function RaporDokumen({ data, tanggalManual, tempatManual }: { data: RaporCetak;
               <div className="petunjuk-title">بيان عن الرموز الموجودة في هذه اللائحة</div>
               <div className="petunjuk-title-id">Petunjuk penggunaan</div>
 
-              <div className="petunjuk-sub">
-                <span className="id-label">Keterangan Angka pada Nilai</span>
-                <span className="ar-label">١. معنى الأرقام في النتائج</span>
-              </div>
               <table className="legenda">
                 <tbody>
+                  <tr className="sub-head">
+                    <td className="sub-id">Keterangan Angka pada Nilai</td>
+                    <td className="sub-ar">1. معنى الارقام في النتائج</td>
+                  </tr>
                   <tr>
                     <td className="label">Istimewa</td>
                     <td className="rentang">٩ ـ ممتاز</td>
@@ -143,25 +143,20 @@ function RaporDokumen({ data, tanggalManual, tempatManual }: { data: RaporCetak;
                     <td className="label">Kurang</td>
                     <td className="rentang">٥ ـ رديء</td>
                   </tr>
-                </tbody>
-              </table>
-
-              <div className="petunjuk-sub">
-                <span className="id-label">Keterangan Huruf pada Nilai</span>
-                <span className="ar-label">٢. معنى الأحرف في النتائج</span>
-              </div>
-              <table className="legenda">
-                <tbody>
+                  <tr className="sub-head second">
+                    <td className="sub-id">Keterangan Huruf pada Nilai</td>
+                    <td className="sub-ar">2. معنى الاحرف في النتائج</td>
+                  </tr>
                   <tr>
-                    <td className="label">Baik (A)</td>
+                    <td className="label">Baik</td>
                     <td className="rentang">أ ـ جيد</td>
                   </tr>
                   <tr>
-                    <td className="label">Cukup (B)</td>
+                    <td className="label">Cukup</td>
                     <td className="rentang">ب ـ متوسط</td>
                   </tr>
                   <tr>
-                    <td className="label">Buruk (C)</td>
+                    <td className="label">Buruk</td>
                     <td className="rentang">ج ـ رديء</td>
                   </tr>
                 </tbody>
@@ -640,7 +635,7 @@ function RaporCetakView() {
               --fs-ar: 16px;
               --fs-id: 14px;
               --fs-judul-ar: 18px;
-              --fs-judul-id: 16px;
+              --fs-judul-id: 15px;
               --gap-ar-id: 2px;
               --jarak-kolom: 12px;
               width: 100%;
@@ -667,8 +662,6 @@ function RaporCetakView() {
 
             /* Tabel isi menyerap sisa tinggi lembar agar baris-barisnya
                merenggang dan halaman terisi penuh sampai bawah */
-            table.sampul-identitas,
-            table.legenda,
             table.nilai,
             table.sub {
               flex-grow: 1;
@@ -682,18 +675,19 @@ function RaporCetakView() {
             /* Kop Sampul */
             .kop-judul {
               text-align: center;
-              margin-bottom: 16px;
-              line-height: 1.35;
+              margin-top: 8px;
+              margin-bottom: 24px;
+              line-height: 1.45;
             }
             .kop-judul .arab-besar {
               font-size: var(--fs-judul-ar);
               font-weight: bold;
               direction: rtl;
               unicode-bidi: isolate;
-              margin-bottom: 2px;
+              margin-bottom: 4px;
             }
             .kop-judul .indo-kecil {
-              font-size: var(--fs-judul-id);
+              font-size: 16px;
               font-weight: bold;
               direction: rtl;
               unicode-bidi: isolate;
@@ -705,27 +699,26 @@ function RaporCetakView() {
               letter-spacing: .5px;
             }
             .kop-judul .sub-utama {
-              font-size: 14px;
+              font-size: var(--fs-id);
               font-weight: bold;
-              letter-spacing: .5px;
+              letter-spacing: .4px;
             }
 
-            /* Sampul Identitas — 4 kolom: data | titik | label-id | label-ar
-               Kolom label memakai width:1% + nowrap agar menempel pada isinya,
-               sehingga jarak label Indonesia <-> Arab selalu tetap (--jarak-kolom) */
+            /* Sampul Identitas — 4 kolom: data | titik | label-id | label-ar */
             table.sampul-identitas {
               width: 100%;
               border-collapse: collapse;
-              margin: 18px 0 20px;
+              margin: 18px 0 24px;
             }
             table.sampul-identitas td {
-              padding: 6px 6px;
-              font-size: 14.5px;
-              vertical-align: middle;
+              padding: 8px 6px;
+              font-size: var(--fs-id);
+              vertical-align: top;
               border: none;
+              line-height: 1.45;
             }
             table.sampul-identitas td.isi {
-              width: 38%;
+              width: 52%;
               font-weight: normal;
               text-align: right;
             }
@@ -733,12 +726,15 @@ function RaporCetakView() {
               width: 1%;
               white-space: nowrap;
               text-align: center;
-              color: #444;
+              color: #000;
+              padding-left: 4px;
+              padding-right: 4px;
             }
             table.sampul-identitas td.label-id {
               width: 1%;
               white-space: nowrap;
-              padding-right: 0;
+              padding-left: 28px;
+              padding-right: 16px;
               font-size: var(--fs-id);
               font-weight: normal;
               direction: ltr;
@@ -747,21 +743,20 @@ function RaporCetakView() {
             table.sampul-identitas td.label-ar {
               width: 1%;
               white-space: nowrap;
-              padding-left: var(--jarak-kolom);
+              padding-left: 28px;
+              padding-right: 6px;
               font-size: var(--fs-ar);
               direction: rtl;
               text-align: right;
-              font-weight: bold;
+              font-weight: normal;
             }
 
             .sampul-garis {
-              border-top: 1px dashed #000;
-              margin: 18px 0;
+              border-top: 1.5px dotted #000;
+              margin: 20px 0 18px;
             }
 
-            /* Petunjuk Penggunaan — mengikuti tata letak Laporan: isi report
-               rata kanan (RTL), pasangan label Arab & Indonesia berdampingan
-               dan menempel dengan jarak tetap --jarak-kolom */
+            /* Petunjuk Penggunaan */
             .petunjuk-title {
               text-align: center;
               font-weight: bold;
@@ -781,47 +776,40 @@ function RaporCetakView() {
             table.legenda {
               width: auto;
               border-collapse: collapse;
-              margin: 0 0 6px auto;
+              margin: 0 0 0 auto;
             }
             table.legenda td {
-              padding: 3px calc(var(--jarak-kolom) / 2);
+              padding: 3px 0;
               border: none;
               white-space: nowrap;
               text-align: right;
+              vertical-align: baseline;
+              line-height: 1.45;
             }
-            table.legenda td.rentang {
-              font-size: var(--fs-ar);
-              font-weight: bold;
-              direction: rtl;
-              unicode-bidi: isolate;
-            }
+            table.legenda td.sub-id,
             table.legenda td.label {
               font-size: var(--fs-id);
               font-weight: normal;
               direction: ltr;
               unicode-bidi: isolate;
+              padding-right: 28px;
             }
-            .petunjuk-sub {
-              display: flex;
-              flex-direction: row;
-              justify-content: flex-end;
-              align-items: baseline;
-              gap: var(--jarak-kolom);
-              margin: 12px 0 6px;
-            }
-            .petunjuk-sub .id-label {
-              font-size: var(--fs-id);
-              font-weight: normal;
-              direction: ltr;
-              text-align: right;
-              unicode-bidi: isolate;
-            }
-            .petunjuk-sub .ar-label {
+            table.legenda td.sub-ar {
               font-size: var(--fs-ar);
               font-weight: bold;
               direction: rtl;
-              text-align: right;
               unicode-bidi: isolate;
+              padding-right: 6px;
+            }
+            table.legenda tr.sub-head.second td {
+              padding-top: 16px;
+            }
+            table.legenda td.rentang {
+              font-size: var(--fs-ar);
+              font-weight: normal;
+              direction: rtl;
+              unicode-bidi: isolate;
+              padding-right: 26px;
             }
 
             /* Tabel Identitas Kop Halaman Nilai — mengikuti referensi .docx:
